@@ -3,6 +3,7 @@
 let tcp = require("../../tcp");
 let instance_skel = require("../../instance_skel");
 const mixerconfig = require("./mixerconfig.json");
+const applyConfigDefaults = require("./config-defaults");
 
 var debug;
 var log;
@@ -50,30 +51,7 @@ class instance extends instance_skel {
       clearInterval(this.pollMixerTimer);
       delete this.pollMixerTimer;
     }
-    this.config = config;
-
-    this.config.log_fader_move_enabled =
-      this.config.log_fader_move_enabled !== undefined
-        ? this.config.log_fader_move_enabled
-        : true;
-    this.config.polling_enabled =
-      this.config.polling_enabled !== undefined
-        ? this.config.polling_enabled
-        : true;
-    this.config.range_errors_enabled =
-      this.config.range_errors_enabled !== undefined
-        ? this.config.range_errors_enabled
-        : false;
-    this.config.polling_enabled =
-      this.config.polling_enabled !== undefined
-        ? this.config.polling_enabled
-        : true;
-    this.config.polling_interval =
-      this.config.polling_interval !== undefined
-        ? this.config.polling_interval
-        : 500;
-    this.config.model =
-      this.config.model !== undefined ? this.config.model : "M-5000";
+    this.config = applyConfigDefaults(config);
 
     this.initMixerData();
     this.initVariables();
