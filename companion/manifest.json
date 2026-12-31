@@ -1,0 +1,39 @@
+{
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
+	"id": "roland-m5000",
+	"name": "roland-m5000",
+	"shortname": "m5000",
+	"description": "Controls Roland M-5000 and V-Mixer audio consoles",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/bitfocus/companion-module-roland-m5000.git",
+	"bugs": "https://github.com/bitfocus/companion-module-roland-m5000/issues",
+	"maintainers": [
+		{
+			"name": "Joseph Adams",
+			"email": "josephdadams@gmail.com"
+		},
+		{
+			"name": "James Rankin",
+			"email": "james@rankinfamily.com"
+		}
+	],
+	"runtime": {
+		"type": "node26",
+		"api": "nodejs-ipc",
+		"apiVersion": "0.0.0",
+		"entrypoint": "../src/main.js"
+	},
+	"legacyIds": [],
+	"manufacturer": "Roland",
+	"products": [
+		"M-5000",
+		"M-480 (via serial bridge)",
+		"M-400 (via serial bridge)",
+		"M-380 (via serial bridge)",
+		"M-300 (via serial bridge)",
+		"M-200i (via serial bridge)"
+	],
+	"keywords": ["Audio console", "V-Mixer"]
+}
